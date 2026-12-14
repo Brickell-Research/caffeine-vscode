@@ -6,6 +6,7 @@
   "patterns": [
     { "include": "#comments" },
     { "include": "#extendable" },
+    { "include": "#escalation" },
     { "include": "#envelope" },
     { "include": "#keywords" },
     { "include": "#expectation_types" },
@@ -45,6 +46,25 @@
           "name": "entity.name.variable.extendable.caffeine",
           "match": "_[a-zA-Z_][a-zA-Z0-9_]*"
         }
+      ]
+    },
+    "escalation": {
+      "comment": "Escalates [burn [when above 14.4x for 1h] | silence [when longer than 30m]] to \"@handle\"",
+      "begin": "\\b(Escalates)\\b",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.envelope.caffeine" }
+      },
+      "end": "(?=\")|$",
+      "patterns": [
+        {
+          "name": "keyword.control.escalation.caffeine",
+          "match": "\\b(burn|silence|when|above|for|longer|than|to)\\b"
+        },
+        {
+          "name": "constant.numeric.multiplier.caffeine",
+          "match": "\\b[0-9]+(?:\\.[0-9]+)?x\\b"
+        },
+        { "include": "#durations" }
       ]
     },
     "envelope": {
